@@ -59,8 +59,28 @@ class AllyApplicationResource extends Resource
                             ->label('Nombre del negocio')
                             ->disabled()
                             ->dehydrated(false),
+                        TextInput::make('district')
+                            ->label('Distrito')
+                            ->formatStateUsing(function (?string $state): string {
+                                if (! $state) {
+                                    return '';
+                                }
+                                $label = __('site.ally_recruit.districts.'.$state);
+
+                                return $label === 'site.ally_recruit.districts.'.$state ? $state : $label;
+                            })
+                            ->disabled()
+                            ->dehydrated(false),
                         TextInput::make('business_type')
                             ->label('Tipo de negocio')
+                            ->formatStateUsing(function (?string $state): string {
+                                if (! $state) {
+                                    return '';
+                                }
+                                $label = __('site.ally_recruit.types.'.$state);
+
+                                return $label === 'site.ally_recruit.types.'.$state ? $state : $label;
+                            })
                             ->disabled()
                             ->dehydrated(false),
                         Textarea::make('description')
@@ -112,8 +132,27 @@ class AllyApplicationResource extends Resource
                     ->searchable()
                     ->sortable()
                     ->wrap(),
+                TextColumn::make('district')
+                    ->label('Distrito')
+                    ->formatStateUsing(function (?string $state): string {
+                        if (! $state) {
+                            return '';
+                        }
+                        $label = __('site.ally_recruit.districts.'.$state);
+
+                        return $label === 'site.ally_recruit.districts.'.$state ? $state : $label;
+                    })
+                    ->toggleable(),
                 TextColumn::make('business_type')
                     ->label('Tipo')
+                    ->formatStateUsing(function (?string $state): string {
+                        if (! $state) {
+                            return '';
+                        }
+                        $label = __('site.ally_recruit.types.'.$state);
+
+                        return $label === 'site.ally_recruit.types.'.$state ? $state : $label;
+                    })
                     ->searchable()
                     ->toggleable(),
                 TextColumn::make('phone')

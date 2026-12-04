@@ -139,24 +139,50 @@
                             </div>
 
                             <div>
+                                <label for="district" class="{{ $label }}">
+                                    {{ __('site.ally_recruit.fields.district') }}
+                                    <span class="text-orange-700" aria-hidden="true">*</span>
+                                    <span class="sr-only">{{ __('site.ally_recruit.required_sr') }}</span>
+                                </label>
+                                <select
+                                    id="district"
+                                    name="district"
+                                    required
+                                    aria-required="true"
+                                    aria-invalid="{{ $errors->has('district') ? 'true' : 'false' }}"
+                                    @if ($errors->has('district')) aria-describedby="district-error" @endif
+                                    class="{{ $errors->has('district') ? $fieldErr : $fieldOk }}"
+                                >
+                                    <option value="" @selected(old('district') === null || old('district') === '')>{{ __('site.ally_recruit.placeholders.district') }}</option>
+                                    @foreach (__('site.ally_recruit.districts') as $value => $labelText)
+                                        <option value="{{ $value }}" @selected(old('district') === $value)>{{ $labelText }}</option>
+                                    @endforeach
+                                </select>
+                                @error('district')
+                                    <p id="district-error" class="{{ $error }}" role="alert">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <div>
                                 <label for="business_type" class="{{ $label }}">
                                     {{ __('site.ally_recruit.fields.business_type') }}
                                     <span class="text-orange-700" aria-hidden="true">*</span>
                                     <span class="sr-only">{{ __('site.ally_recruit.required_sr') }}</span>
                                 </label>
-                                <input
+                                <select
                                     id="business_type"
                                     name="business_type"
-                                    type="text"
-                                    value="{{ old('business_type') }}"
                                     required
-                                    maxlength="120"
-                                    placeholder="{{ __('site.ally_recruit.placeholders.business_type') }}"
                                     aria-required="true"
                                     aria-invalid="{{ $errors->has('business_type') ? 'true' : 'false' }}"
                                     @if ($errors->has('business_type')) aria-describedby="business_type-error" @endif
                                     class="{{ $errors->has('business_type') ? $fieldErr : $fieldOk }}"
                                 >
+                                    <option value="" @selected(old('business_type') === null || old('business_type') === '')>{{ __('site.ally_recruit.placeholders.business_type') }}</option>
+                                    @foreach (__('site.ally_recruit.types') as $value => $labelText)
+                                        <option value="{{ $value }}" @selected(old('business_type') === $value)>{{ $labelText }}</option>
+                                    @endforeach
+                                </select>
                                 @error('business_type')
                                     <p id="business_type-error" class="{{ $error }}" role="alert">{{ $message }}</p>
                                 @enderror

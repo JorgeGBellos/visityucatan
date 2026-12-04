@@ -16,6 +16,7 @@ class AllyApplication extends Model
     protected $fillable = [
         'business_name',
         'business_type',
+        'district',
         'description',
         'phone',
         'website',
@@ -51,5 +52,21 @@ class AllyApplication extends Model
     public function statusLabel(): string
     {
         return self::statusOptions()[$this->status] ?? $this->status;
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public static function districtKeys(): array
+    {
+        return ['centro', 'norte'];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public static function typeKeys(): array
+    {
+        return ['venue', 'restaurant', 'hacienda', 'hotel', 'museo', 'teatro', 'centro_cultural', 'dmc', 'transporte'];
     }
 }

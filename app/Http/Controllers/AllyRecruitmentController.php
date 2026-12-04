@@ -26,6 +26,7 @@ class AllyRecruitmentController extends Controller
         AllyApplication::query()->create([
             'business_name' => $data['business_name'],
             'business_type' => $data['business_type'],
+            'district' => $data['district'],
             'description' => $data['description'],
             'phone' => $data['phone'],
             'website' => $data['website'],

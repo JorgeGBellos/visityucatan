@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Models\AllyApplication;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreAllyRecruitmentRequest extends FormRequest
 {
@@ -18,7 +20,8 @@ class StoreAllyRecruitmentRequest extends FormRequest
     {
         return [
             'business_name' => ['required', 'string', 'max:160'],
-            'business_type' => ['required', 'string', 'max:120'],
+            'district' => ['required', 'string', Rule::in(AllyApplication::districtKeys())],
+            'business_type' => ['required', 'string', Rule::in(AllyApplication::typeKeys())],
             'description' => ['required', 'string', 'max:600'],
             'phone' => ['required', 'string', 'max:60'],
             'website' => ['required', 'string', 'max:255'],
@@ -34,7 +37,10 @@ class StoreAllyRecruitmentRequest extends FormRequest
     {
         return [
             'business_name.required' => __('site.ally_recruit.validation.business_name'),
+            'district.required' => __('site.ally_recruit.validation.district'),
+            'district.in' => __('site.ally_recruit.validation.district'),
             'business_type.required' => __('site.ally_recruit.validation.business_type'),
+            'business_type.in' => __('site.ally_recruit.validation.business_type'),
             'description.required' => __('site.ally_recruit.validation.description'),
             'description.max' => __('site.ally_recruit.validation.description_max'),
             'phone.required' => __('site.ally_recruit.validation.phone'),
@@ -54,6 +60,7 @@ class StoreAllyRecruitmentRequest extends FormRequest
     {
         return [
             'business_name' => __('site.ally_recruit.fields.business_name'),
+            'district' => __('site.ally_recruit.fields.district'),
             'business_type' => __('site.ally_recruit.fields.business_type'),
             'description' => __('site.ally_recruit.fields.description'),
             'phone' => __('site.ally_recruit.fields.phone'),
