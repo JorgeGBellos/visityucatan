@@ -135,21 +135,21 @@
                 <div class="grid gap-10 md:grid-cols-2">
                     <div class="space-y-3">
                         <p class="text-label text-blue-500">Display · títulos y subtítulos</p>
-                        <p class="text-h3">Clarendon</p>
+                        <p class="text-h3">Besley</p>
                         <p class="text-b2 font-book text-green-500">
                             Clases <span class="font-bold text-green-700">text-h1…h4</span>,
                             <span class="font-bold text-green-700">text-s1…s3</span>.
-                            Peso Medium (500). Archivo: <code class="text-b3">public/fonts/clarendon/</code>
+                            Peso Medium (500). Google Fonts.
                         </p>
                     </div>
                     <div class="space-y-3">
                         <p class="text-label text-blue-500">Sans · body, botones y labels</p>
-                        <p class="font-sans font-book text-[2rem] leading-[1.2] md:text-[2.25rem]">Circular Std</p>
+                        <p class="font-sans font-book text-[2rem] leading-[1.2] md:text-[2.25rem]">DM Sans</p>
                         <p class="text-b2 font-book text-green-500">
                             Clases <span class="font-bold text-green-700">text-b1…b3</span>,
                             <span class="font-bold text-green-700">text-btn1…btn3</span>,
                             <span class="font-bold text-green-700">text-label</span>.
-                            Pesos Book / Bold. Archivo: <code class="text-b3">public/fonts/circular/</code>
+                            Pesos Book / Bold. Google Fonts.
                         </p>
                     </div>
                 </div>
